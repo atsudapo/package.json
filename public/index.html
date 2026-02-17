@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>共有家計簿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>共有家計簿</h1>
+    <p class="サブタイトル">みんなで管理する家計簿アプリ</p>
+  </header>
+
+  <nav>
+    <button class="タブ アクティブ" data-tab="記録">記録する</button>
+    <button class="タブ" data-tab="一覧">取引一覧</button>
+    <button class="タブ" data-tab="集計">集計</button>
+    <button class="タブ" data-tab="設定">設定</button>
+  </nav>
+
+  <main>
+    <!-- 記録タブ -->
+    <section id="記録タブ" class="タブ内容 アクティブ">
+      <h2>取引を記録する</h2>
+      <form id="取引フォーム">
+        <div class="フォーム行">
+          <label for="日付入力">日付</label>
+          <input type="date" id="日付入力" required>
+        </div>
+        <div class="フォーム行">
+          <label for="メンバー選択">メンバー</label>
+          <select id="メンバー選択" required>
+            <option value="">選択してください</option>
+          </select>
+        </div>
+        <div class="フォーム行">
+          <label>種別</label>
+          <div class="種別切替">
+            <button type="button" class="種別ボタン アクティブ" data-type="支出">支出</button>
+            <button type="button" class="種別ボタン" data-type="収入">収入</button>
+          </div>
+        </div>
+        <div class="フォーム行">
+          <label for="カテゴリ選択">カテゴリ</label>
+          <select id="カテゴリ選択" required>
+            <option value="">選択してください</option>
+          </select>
+        </div>
+        <div class="フォーム行">
+          <label for="金額入力">金額</label>
+          <input type="number" id="金額入力" min="1" placeholder="0" required>
+        </div>
+        <div class="フォーム行">
+          <label for="メモ入力">メモ</label>
+          <input type="text" id="メモ入力" placeholder="任意">
+        </div>
+        <button type="submit" class="送信ボタン">記録する</button>
+      </form>
+    </section>
+
+    <!-- 一覧タブ -->
+    <section id="一覧タブ" class="タブ内容">
+      <h2>取引一覧</h2>
+      <div class="フィルタ行">
+        <label for="一覧年月">月を選択:</label>
+        <input type="month" id="一覧年月">
+        <button id="全件表示ボタン">全件表示</button>
+      </div>
+      <div id="取引一覧コンテナ">
+        <table id="取引テーブル">
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>メンバー</th>
+              <th>種別</th>
+              <th>カテゴリ</th>
+              <th>金額</th>
+              <th>メモ</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="取引テーブル本体"></tbody>
+        </table>
+        <p id="取引なしメッセージ" class="非表示">取引記録がありません</p>
+      </div>
+    </section>
+
+    <!-- 集計タブ -->
+    <section id="集計タブ" class="タブ内容">
+      <h2>集計</h2>
+      <div class="フィルタ行">
+        <label for="集計年月">月を選択:</label>
+        <input type="month" id="集計年月">
+      </div>
+
+      <div class="集計セクション">
+        <h3>月別収支</h3>
+        <table id="月別集計テーブル">
+          <thead>
+            <tr>
+              <th>年月</th>
+              <th>収入</th>
+              <th>支出</th>
+              <th>差額</th>
+            </tr>
+          </thead>
+          <tbody id="月別集計本体"></tbody>
+        </table>
+      </div>
+
+      <div class="集計セクション">
+        <h3>カテゴリ別集計</h3>
+        <table id="カテゴリ集計テーブル">
+          <thead>
+            <tr>
+              <th>カテゴリ</th>
+              <th>種別</th>
+              <th>合計金額</th>
+            </tr>
+          </thead>
+          <tbody id="カテゴリ集計本体"></tbody>
+        </table>
+      </div>
+
+      <div class="集計セクション">
+        <h3>メンバー別集計</h3>
+        <table id="メンバー集計テーブル">
+          <thead>
+            <tr>
+              <th>メンバー</th>
+              <th>収入</th>
+              <th>支出</th>
+            </tr>
+          </thead>
+          <tbody id="メンバー集計本体"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 設定タブ -->
+    <section id="設定タブ" class="タブ内容">
+      <h2>メンバー管理</h2>
+      <form id="メンバーフォーム">
+        <div class="フォーム行 横並び">
+          <input type="text" id="メンバー名入力" placeholder="メンバー名を入力" required>
+          <button type="submit" class="送信ボタン">追加</button>
+        </div>
+      </form>
+      <ul id="メンバーリスト"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

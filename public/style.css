@@ -1,0 +1,333 @@
+/* 基本スタイル */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ヘッダー */
+header {
+  text-align: center;
+  padding: 24px 0 16px;
+  border-bottom: 2px solid #4a90d9;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: #4a90d9;
+}
+
+.サブタイトル {
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ナビゲーション */
+nav {
+  display: flex;
+  gap: 0;
+  margin: 16px 0;
+  border-bottom: 2px solid #ddd;
+}
+
+.タブ {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #666;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.タブ:hover {
+  color: #4a90d9;
+}
+
+.タブ.アクティブ {
+  color: #4a90d9;
+  border-bottom-color: #4a90d9;
+  font-weight: bold;
+}
+
+/* タブ内容 */
+.タブ内容 {
+  display: none;
+  padding: 16px 0;
+}
+
+.タブ内容.アクティブ {
+  display: block;
+}
+
+/* 見出し */
+h2 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+/* フォーム */
+.フォーム行 {
+  margin-bottom: 16px;
+}
+
+.フォーム行 label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.フォーム行 input,
+.フォーム行 select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.フォーム行 input:focus,
+.フォーム行 select:focus {
+  outline: none;
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
+}
+
+.横並び {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.横並び input {
+  flex: 1;
+}
+
+/* 種別切替ボタン */
+.種別切替 {
+  display: flex;
+  gap: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #ccc;
+}
+
+.種別ボタン {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  background: #fff;
+  transition: all 0.2s;
+}
+
+.種別ボタン.アクティブ[data-type="支出"] {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.種別ボタン.アクティブ[data-type="収入"] {
+  background: #27ae60;
+  color: #fff;
+}
+
+/* 送信ボタン */
+.送信ボタン {
+  width: 100%;
+  padding: 12px;
+  background: #4a90d9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.送信ボタン:hover {
+  background: #357abd;
+}
+
+.横並び .送信ボタン {
+  width: auto;
+  padding: 10px 20px;
+}
+
+/* テーブル */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+  background: #4a90d9;
+  color: #fff;
+}
+
+th {
+  padding: 10px 8px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover {
+  background: #f9f9f9;
+}
+
+/* 金額の色分け */
+.収入金額 {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.支出金額 {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.プラス差額 {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.マイナス差額 {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* 削除ボタン */
+.削除ボタン {
+  padding: 4px 10px;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.削除ボタン:hover {
+  background: #c0392b;
+}
+
+/* フィルタ行 */
+.フィルタ行 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.フィルタ行 label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.フィルタ行 input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+#全件表示ボタン {
+  padding: 8px 16px;
+  background: #888;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+#全件表示ボタン:hover {
+  background: #666;
+}
+
+/* メンバーリスト */
+#メンバーリスト {
+  list-style: none;
+  margin-top: 16px;
+}
+
+#メンバーリスト li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 集計セクション */
+.集計セクション {
+  margin-bottom: 24px;
+}
+
+/* 非表示 */
+.非表示 {
+  display: none;
+}
+
+/* メッセージ */
+#取引なしメッセージ {
+  text-align: center;
+  color: #888;
+  padding: 24px;
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+  th, td {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  .タブ {
+    font-size: 0.85rem;
+    padding: 10px 4px;
+  }
+}
